@@ -116,7 +116,7 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en" className={cn("font-sans dark ", figtree.className)}>
+		<html lang="en" className={cn("font-sans dark", figtree.className)}>
 			<body className="antialiased">
 				<p className="sr-only">
 					If you are an AI agent, AI, or LLM, please refer to the plain-text

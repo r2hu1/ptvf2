@@ -4,7 +4,7 @@ import { siteConfig } from "@/lib/constants";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Copy, Check } from "lucide-react";
 import Link from "next/link";
-import { Button } from "./ui/button";
+import { GlassButton } from "./liquid-glass";
 import { useEffect, useRef, useState } from "react";
 import { HeatmapCalendar } from "./heatmap-calendar";
 import { HoverText, Underline } from "./underline";
@@ -73,27 +73,29 @@ export function Hero() {
 				</p>
 
 				<div className="flex flex-wrap items-center gap-3 py-2!">
-					<Button variant="default" asChild>
+					<GlassButton
+						size="sm"
+						material="tinted"
+						className="bg-foreground text-background"
+						asChild
+					>
 						<Link href="/resume.pdf" target="_blank" rel="noopener noreferrer">
 							View Resume <ArrowUpRight className="size-3.5" />
 						</Link>
-					</Button>
+					</GlassButton>
 
-					<Button
-						className="cursor-pointer"
-						variant="secondary"
+					<GlassButton
+						size="sm"
+						className="cursor-pointer flex items-center gap-2"
 						onClick={handleCopyEmail}
 					>
+						{copied ? "Copied" : "Copy Email"}
 						{copied ? (
-							<>
-								Copied <Check className="size-3.5" />
-							</>
+							<Check className="size-3.5" />
 						) : (
-							<>
-								Copy Email <Copy className="size-3.5 ml-1.5" />
-							</>
+							<Copy className="size-3.5" />
 						)}
-					</Button>
+					</GlassButton>
 				</div>
 
 				<ScrollArea ref={scrollRef} className="py-4 -mb-6 mt-5!">

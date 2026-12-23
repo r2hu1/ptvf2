@@ -3,7 +3,7 @@
 import { FaDiscord } from "react-icons/fa";
 import { PullCord } from "./pull-cord";
 import ThemeToggler from "./theme-changer";
-import { Button } from "./ui/button";
+import { GlassButton } from "./liquid-glass";
 import { Copy } from "lucide-react";
 import { toast } from "sonner";
 
@@ -26,21 +26,25 @@ export function Footer() {
 				</div>
 
 				<div className="flex shrink-0 items-center gap-2">
-					<Button
-						size="icon-sm"
-						variant="secondary"
+					<GlassButton
+						size="sm"
 						onClick={copyLink}
 						aria-label="Copy Discord invite"
-						className="cursor-pointer"
+						className="cursor-pointer px-2.5"
 					>
 						<Copy />
-					</Button>
+					</GlassButton>
 
-					<Button asChild size="sm" className="gap-2">
+					<GlassButton
+						asChild
+						size="sm"
+						material="tinted"
+						className="gap-2 bg-foreground text-background"
+					>
 						<a href={DISCORD_LINK} target="_blank" rel="noopener noreferrer">
 							Join <FaDiscord />
 						</a>
-					</Button>
+					</GlassButton>
 				</div>
 			</footer>
 

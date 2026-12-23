@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { Plus } from "lucide-react";
 import { useTheme } from "next-themes";
 import {
 	FaGithub,
@@ -15,12 +16,13 @@ import {
 import { IconType } from "react-icons/lib";
 import { siteConfig } from "@/lib/constants";
 import { usePreloader } from "./preloader-context";
+import { GlassButton } from "./liquid-glass";
 import {
-	DropdownMenu,
-	DropdownMenuContent,
-	DropdownMenuItem,
-	DropdownMenuTrigger,
-} from "./ui/dropdown-menu";
+	GlassDropdownMenu,
+	GlassDropdownMenuContent,
+	GlassDropdownMenuItem,
+	GlassDropdownMenuTrigger,
+} from "./liquid-glass/glass-dropdown-menu";
 
 const socials: { icon: IconType; url: string; label: string }[] = [
 	{ icon: FaGithub, url: siteConfig.links.github, label: "GitHub" },
@@ -105,36 +107,46 @@ export function Header() {
 					</div>
 				</div>
 
-				<div className="flex items-center gap-2">
-					<DropdownMenu>
-						<DropdownMenuTrigger asChild>
-							<button
-								type="button"
-								aria-label="Open social links"
-								className="flex items-center cursor-pointer outline-0!"
+				<div className="flex items-center">
+					{socials.slice(0, 3).map((social) => (
+						<GlassButton
+							key={social.label}
+							asChild
+							size="sm"
+							className="flex size-8! -ml-2 items-center justify-center rounded-full p-0! first:ml-0 [&_svg]:size-4"
+						>
+							<Link
+								href={social.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								aria-label={social.label}
 							>
-								{socials.slice(0, 3).map((social) => (
-									<span
-										key={social.label}
-										aria-hidden="true"
-										className="flex size-8 -ml-2 items-center justify-center rounded-full bg-secondary text-secondary-foreground transition-all cursor-pointer first:ml-0 hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] [&_svg]:size-4"
-									>
-										<social.icon />
-									</span>
-								))}
-							</button>
-						</DropdownMenuTrigger>
-						<DropdownMenuContent align="end" className="min-w-50">
+								<social.icon />
+							</Link>
+						</GlassButton>
+					))}
+
+					<GlassDropdownMenu over="edge">
+						<GlassDropdownMenuTrigger
+							aria-label="Open social links"
+							className="flex size-8! -ml-2 items-center justify-center rounded-full p-0! first:ml-0 [&_svg]:size-4"
+						>
+							<Plus />
+						</GlassDropdownMenuTrigger>
+						<GlassDropdownMenuContent align="end">
 							{socials.map((e) => (
-								<Link href={e.url} target="_blank" key={e.label}>
-									<DropdownMenuItem className="cursor-pointer">
-										<e.icon />
-										{e.label}
-									</DropdownMenuItem>
-								</Link>
+								<GlassDropdownMenuItem
+									key={e.label}
+									onSelect={() =>
+										window.open(e.url, "_blank", "noopener,noreferrer")
+									}
+								>
+									<e.icon />
+									{e.label}
+								</GlassDropdownMenuItem>
 							))}
-						</DropdownMenuContent>
-					</DropdownMenu>
+						</GlassDropdownMenuContent>
+					</GlassDropdownMenu>
 				</div>
 			</div>
 		</motion.header>

@@ -6,7 +6,7 @@ import { ExternalLink } from "lucide-react";
 import Link from "next/link";
 import { ProjectCard, type ProjectType } from "./project-card";
 import { Skeleton } from "./ui/skeleton";
-import { Button } from "./ui/button";
+import { GlassButton } from "./liquid-glass";
 import { siteConfig } from "@/lib/constants";
 
 export function Projects() {
@@ -59,12 +59,12 @@ export function Projects() {
 					</div>
 
 					<div className="flex items-center gap-0.5 rounded-full w-fit">
-						<Button size="xs" variant="secondary" asChild className="h-7">
+						<GlassButton size="sm" asChild className="h-7">
 							<Link href={siteConfig.links.github} target="_blank">
 								View All
 								<ExternalLink />
 							</Link>
-						</Button>
+						</GlassButton>
 					</div>
 				</div>
 

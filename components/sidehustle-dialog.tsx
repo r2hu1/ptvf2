@@ -11,7 +11,7 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
+import { GlassButton } from "@/components/liquid-glass";
 import { LucideMail } from "lucide-react";
 
 interface SideHustleDialogProps {
@@ -92,8 +92,8 @@ export function SideHustleDialog({ app, onClose }: SideHustleDialogProps) {
 									</div>
 								</div>
 							</div>
-							<div className="pt-8 shrink-0 gap-3 flex items-center justify-end gap-3">
-								<Button variant="outline" asChild>
+							<div className="pt-8 shrink-0 flex items-center justify-end gap-3">
+								<GlassButton size="sm" asChild>
 									<a
 										href={siteConfig.links.twitter}
 										target="_blank"
@@ -101,12 +101,17 @@ export function SideHustleDialog({ app, onClose }: SideHustleDialogProps) {
 									>
 										Follow Me
 									</a>
-								</Button>
-								<Button asChild>
+								</GlassButton>
+								<GlassButton
+									size="sm"
+									material="tinted"
+									className="bg-foreground text-background"
+									asChild
+								>
 									<a href={`mailto:${siteConfig.contact.email}`}>
 										Build Something Together <LucideMail className="size-3.5" />
 									</a>
-								</Button>
+								</GlassButton>
 							</div>
 						</div>
 					</>

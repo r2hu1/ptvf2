@@ -27,7 +27,7 @@ export default function Home() {
 				</div>
 				<div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[50vh] sm:h-screen">
 					<SideRays
-						rayColor1="#FFC46B"
+						rayColor1="#d8a8e2"
 						rayColor2="#96c8ff"
 						origin="top-left"
 						speed={2.5}
