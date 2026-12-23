@@ -53,26 +53,18 @@ export function Hero() {
 			initial={{ opacity: 0, y: 20 }}
 			animate={{ opacity: 1, y: 0 }}
 			transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-			className="p-6 sm:p-8 -mt-5 py-0! pb-0 bg-background"
+			className="p-6 sm:p-8 -mt-8 py-0! pb-0 bg-background"
 		>
 			<div className="space-y-3">
 				<p className="text-[14.5px] text-foreground/70 leading-relaxed font-normal">
 					I&apos;m a software engineer who enjoys building things. I&apos;ve
-					worked with{" "}
-					<HoverText text="startups">Pre-Seed, Seed, and Series A.</HoverText>{" "}
-					and <Underline>mncs</Underline> built products for{" "}
-					<HoverText text="clients">i also do freelancing.</HoverText>, and
-					spent years creating my own projects. Most of my time is spent
-					building products, contributing to open source, and experimenting with
-					new ideas. I&apos;ve built{" "}
-					<HoverText text="60+ projects">
-						More than 64+ open source projects, 200+ closed source projects.
-					</HoverText>{" "}
+					worked with Pre-Seed, Seed, and Series A. and mncs built products for{" "}
+					clients., and spent years creating my own projects. Most of my time is
+					spent building products, contributing to open source, and
+					experimenting with new ideas. I&apos;ve built bunch of projects,{" "}
 					ranging from AI tools and SaaS products to developer tools and
-					automation software, and my open-source work has earned{" "}
-					<Link href={siteConfig.links.github} target="_blank">
-						<Underline>hundreds of GitHub stars</Underline>.
-					</Link>
+					automation software, and my open-source work has earned hundreds of
+					GitHub stars.
 				</p>
 
 				<p className="text-[14.5px] text-foreground/70 leading-relaxed font-normal">
@@ -104,7 +96,7 @@ export function Hero() {
 					</Button>
 				</div>
 
-				<ScrollArea ref={scrollRef} className="py-4 -mb-6">
+				<ScrollArea ref={scrollRef} className="py-4 -mb-6 mt-5!">
 					<Link
 						href="https://github.com/r2hu1"
 						target="_blank"

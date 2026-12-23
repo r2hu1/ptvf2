@@ -164,10 +164,10 @@ export default function WorkingExperience() {
 										</div>
 
 										<div className="flex flex-col items-end gap-1 shrink-0 text-right">
-											<span className="text-[10px] text-foreground/60 flex items-center gap-1">
+											<span className="text-[11px] text-foreground/60 flex items-center gap-1">
 												<Calendar className="size-2.5" /> {role.period}
 											</span>
-											<span className="text-[9px] bg-transparent text-foreground/70 px-1.5 py-0.5 rounded border border-border">
+											<span className="text-[10px] bg-transparent text-foreground/70 px-1.5 py-0.5 rounded-xl border border-border">
 												{role.type}, {role.location}
 											</span>
 										</div>
