@@ -44,12 +44,12 @@ export function Footer() {
 				</div>
 			</footer>
 
-			<ThemeToggler
-				variant="default"
-				size="default"
-				direction="rtl"
-				system={false}
-			/>
+			{/*// <ThemeToggler
+			// 	variant="default"
+			// 	size="default"
+			// 	direction="rtl"
+			// 	system={false}
+			// />*/}
 
 			{/*<PullCord />*/}
 		</div>

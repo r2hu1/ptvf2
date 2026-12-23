@@ -108,7 +108,7 @@ export default function WorkingExperience() {
 	};
 
 	return (
-		<section id="experience" className="p-6 sm:p-8 py-0! bg-background">
+		<section id="experience" className="p-6 sm:p-8 py-0!">
 			<motion.div
 				initial={{ opacity: 0 }}
 				whileInView={{ opacity: 1 }}

@@ -51,7 +51,7 @@ export function SideHustles() {
 	}, []);
 
 	return (
-		<section id="sidehustles" className="p-6 sm:p-8 bg-background pb-0! pt-4!">
+		<section id="sidehustles" className="p-6 sm:p-8 pb-0! pt-4!">
 			<motion.div
 				initial={{ opacity: 0 }}
 				whileInView={{ opacity: 1 }}

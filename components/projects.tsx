@@ -40,7 +40,7 @@ export function Projects() {
 	}, []);
 
 	return (
-		<section id="projects" className="p-6 sm:p-8 bg-background py-0!">
+		<section id="projects" className="p-6 sm:p-8 py-0!">
 			<motion.div
 				initial={{ opacity: 0 }}
 				whileInView={{ opacity: 1 }}

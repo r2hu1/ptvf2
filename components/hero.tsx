@@ -53,7 +53,7 @@ export function Hero() {
 			initial={{ opacity: 0, y: 20 }}
 			animate={{ opacity: 1, y: 0 }}
 			transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-			className="p-6 sm:p-8 -mt-8 py-0! pb-0 bg-background"
+			className="p-6 sm:p-8 -mt-8 py-0! pb-0"
 		>
 			<div className="space-y-3">
 				<p className="text-[14.5px] text-foreground/70 leading-relaxed font-normal">

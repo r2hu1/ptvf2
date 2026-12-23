@@ -50,7 +50,7 @@ export function Header() {
 			transition={{ duration: 0.4, ease: "easeOut" }}
 			onMouseEnter={() => setIsHovered(true)}
 			onMouseLeave={() => setIsHovered(false)}
-			className="p-6 sm:p-8 py-0! bg-background cursor-pointer"
+			className="p-6 sm:p-8 py-0! cursor-pointer"
 		>
 			<div className="flex gap-4 flex-wrap items-center justify-between">
 				<div className="flex items-center gap-3.5">
@@ -62,23 +62,23 @@ export function Header() {
 								layoutId="avatar"
 								src={siteConfig.avatarUrl}
 								alt={siteConfig.name}
-								className="absolute inset-0 size-12 rounded-full! border border-background/10"
+								className="absolute inset-0 size-12 rounded-full!"
 								transition={{ type: "spring", stiffness: 180, damping: 22 }}
 							/>
 						)}
 
-						<span className="absolute bottom-0.5 right-0.5 block h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-background">
+						<span className="absolute bottom-0.5 right-0.5 hidden h-2 w-2 rounded-full bg-emerald-500 ring-2 ring-background">
 							<span className="absolute inset-0 block h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
 						</span>
 					</div>
 
-					<div className="grid">
+					<div className="grid gap-px">
 						<h1 className="text-[15px] font-semibold tracking-tight text-foreground">
 							{siteConfig.name}
 						</h1>
-						<p className="text-[13px] text-foreground/70 font-medium h-5 flex items-center">
+						<p className="text-[12.5px] text-foreground/70 font-medium h-5 flex items-center">
 							<AnimatePresence mode="wait">
-								{isHovered ? (
+								{/*{isHovered ? (
 									<motion.span
 										key="theme-hint"
 										initial={{ opacity: 0, y: 2 }}
@@ -90,17 +90,16 @@ export function Header() {
 										press <span className="bg-muted p-px px-1 rounded">d</span>{" "}
 										for {targetTheme} mode
 									</motion.span>
-								) : (
-									<motion.span
-										key="job-title"
-										initial={{ opacity: 0, y: 2 }}
-										animate={{ opacity: 1, y: 0 }}
-										exit={{ opacity: 0, y: -2 }}
-										transition={{ duration: 0.15 }}
-									>
-										{siteConfig.jobTitle}
-									</motion.span>
-								)}
+								) : (*/}
+								<motion.span
+									key="job-title"
+									initial={{ opacity: 0, y: 2 }}
+									animate={{ opacity: 1, y: 0 }}
+									exit={{ opacity: 0, y: -2 }}
+									transition={{ duration: 0.15 }}
+								>
+									{siteConfig.jobTitle}
+								</motion.span>
 							</AnimatePresence>
 						</p>
 					</div>
