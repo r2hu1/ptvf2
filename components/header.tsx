@@ -129,7 +129,7 @@ export function Header() {
 					<GlassDropdownMenu over="edge">
 						<GlassDropdownMenuTrigger
 							aria-label="Open social links"
-							className="flex size-8! -ml-2 items-center justify-center rounded-full p-0! first:ml-0 [&_svg]:size-4"
+							className="flex size-8! ml-1.5 items-center justify-center rounded-full p-0! first:ml-0 [&_svg]:size-4"
 						>
 							<Plus />
 						</GlassDropdownMenuTrigger>
