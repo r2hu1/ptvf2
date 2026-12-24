@@ -75,7 +75,7 @@ export function Hero() {
 				<div className="flex flex-wrap items-center gap-3 py-2!">
 					<GlassButton
 						size="sm"
-						className="cursor-pointer flex items-center gap-2"
+						className="cursor-pointer"
 						onClick={handleCopyEmail}
 					>
 						{copied ? "Copied" : "Copy Email"}

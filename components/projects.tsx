@@ -58,14 +58,16 @@ export function Projects() {
 						</p>
 					</div>
 
-					<div className="flex items-center gap-0.5 rounded-full w-fit">
-						<GlassButton size="sm" asChild className="h-7">
-							<Link href={siteConfig.links.github} target="_blank">
-								View All
-								<ExternalLink />
-							</Link>
-						</GlassButton>
-					</div>
+					<GlassButton size="sm" asChild className="w-22">
+						<Link
+							href={siteConfig.links.github}
+							target="_blank"
+							className="text-xs!"
+						>
+							View All
+							<ExternalLink className="size-3!" />
+						</Link>
+					</GlassButton>
 				</div>
 
 				{loading ? (
