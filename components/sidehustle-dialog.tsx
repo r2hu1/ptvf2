@@ -4,14 +4,13 @@ import Image from "next/image";
 import { siteConfig } from "@/lib/constants";
 import type { SideHustleApp } from "@/lib/sidehustles-data";
 import {
-	Dialog,
-	DialogContent,
-	DialogDescription,
-	DialogFooter,
-	DialogHeader,
-	DialogTitle,
-} from "@/components/ui/dialog";
-import { GlassButton } from "@/components/liquid-glass";
+	GlassDialog,
+	GlassDialogClose,
+	GlassDialogContent,
+	GlassDialogDescription,
+	GlassDialogFooter,
+	GlassDialogTitle,
+} from "@/components/liquid-glass/glass-dialog";
 import { LucideMail } from "lucide-react";
 
 interface SideHustleDialogProps {
@@ -21,102 +20,91 @@ interface SideHustleDialogProps {
 
 export function SideHustleDialog({ app, onClose }: SideHustleDialogProps) {
 	return (
-		<Dialog
+		<GlassDialog
 			open={app !== null}
 			onOpenChange={(open) => {
 				if (!open) onClose();
 			}}
 		>
-			<DialogContent className="max-w-none sm:rounded-2xl! sm:max-w-3xl h-screen sm:h-[98%] rounded-none p-0 flex flex-col text-foreground border-0 ring-0 gap-0">
+			<GlassDialogContent
+				blur={10}
+				tint={0.9}
+				className="w-[min(48rem,calc(100%-2rem))] max-h-[90vh]"
+			>
 				{app && (
 					<>
-						<DialogHeader className="px-6 py-5 shrink-0">
-							<DialogTitle className="text-base font-medium tracking-tight">
-								{app.name}
-							</DialogTitle>
-							<DialogDescription className="-mt-1.5 text-xs text-foreground/60">
-								{app.description}
-							</DialogDescription>
-						</DialogHeader>
+						<GlassDialogTitle>{app.name}</GlassDialogTitle>
+						<GlassDialogDescription className="text-sm!">
+							{app.description}
+						</GlassDialogDescription>
 
-						<div className="flex-1 overflow-y-auto no-scrollbar px-6 py-6">
-							<div className="space-y-8">
-								<div className="w-full overflow-hidden rounded-xl border border-border bg-secondary/20">
-									<Image
-										src={app.image}
-										alt={app.name}
-										width={1600}
-										height={900}
-										className="w-full h-auto object-contain"
-									/>
-								</div>
+						<div className="min-h-0 flex-1 overflow-y-auto no-scrollbar space-y-6 pr-1">
+							<div className="w-full overflow-hidden rounded-2xl border border-current/10 bg-current/5">
+								<Image
+									src={app.image}
+									alt={app.name}
+									width={1600}
+									height={900}
+									className="w-full h-auto object-contain"
+								/>
+							</div>
 
-								<div className="space-y-2">
-									<h4 className="text-xs font-medium uppercase tracking-wider text-foreground/50">
-										Description
-									</h4>
-									<p className="text-sm leading-relaxed text-foreground/80">
-										{app.description}
-									</p>
-								</div>
+							<div className="space-y-2">
+								<h4 className="text-xs font-medium uppercase tracking-wider opacity-60">
+									Description
+								</h4>
+								<p className="text-sm leading-relaxed opacity-85">
+									{app.description}
+								</p>
+							</div>
 
+							<div className="space-y-3">
+								<h4 className="text-xs font-medium uppercase tracking-wider opacity-60">
+									What it does
+								</h4>
 								<div className="space-y-3">
-									<h4 className="text-xs font-medium uppercase tracking-wider text-foreground/50">
-										What it does
-									</h4>
-									<div className="space-y-3">
-										{app.whatItDoes.map((paragraph, i) => (
-											<p
-												key={`${app.id}-what-${i}`}
-												className="text-sm leading-relaxed text-foreground/75"
-											>
-												{paragraph}
-											</p>
-										))}
-									</div>
-								</div>
-
-								<div className="space-y-3">
-									<h4 className="text-xs font-medium uppercase tracking-wider text-foreground/50">
-										Why I built it
-									</h4>
-									<div className="space-y-3">
-										{app.whyIBuiltIt.map((paragraph, i) => (
-											<p
-												key={`${app.id}-why-${i}`}
-												className="text-sm leading-relaxed text-foreground/75"
-											>
-												{paragraph}
-											</p>
-										))}
-									</div>
+									{app.whatItDoes.map((paragraph, i) => (
+										<p
+											key={`${app.id}-what-${i}`}
+											className="text-sm leading-relaxed opacity-80"
+										>
+											{paragraph}
+										</p>
+									))}
 								</div>
 							</div>
-							<div className="pt-8 shrink-0 flex items-center justify-end gap-3">
-								<GlassButton size="sm" asChild>
-									<a
-										href={siteConfig.links.twitter}
-										target="_blank"
-										rel="noopener noreferrer"
-									>
-										Follow Me
-									</a>
-								</GlassButton>
-								<GlassButton
-									size="sm"
-									material="tinted"
-									className="bg-foreground text-background"
-									asChild
-								>
-									<a href={`mailto:${siteConfig.contact.email}`}>
-										Build Something Together <LucideMail className="size-3.5" />
-									</a>
-								</GlassButton>
+
+							<div className="space-y-3">
+								<h4 className="text-xs font-medium uppercase tracking-wider opacity-60">
+									Why I built it
+								</h4>
+								<div className="space-y-3">
+									{app.whyIBuiltIt.map((paragraph, i) => (
+										<p
+											key={`${app.id}-why-${i}`}
+											className="text-sm leading-relaxed opacity-80"
+										>
+											{paragraph}
+										</p>
+									))}
+								</div>
 							</div>
 						</div>
+
+						<GlassDialogFooter>
+							<GlassDialogClose>Close</GlassDialogClose>
+							<GlassDialogClose
+								className="bg-primary text-primary-foreground hover:bg-primary/80"
+								onClick={() => {
+									window.location.href = `mailto:${siteConfig.contact.email}`;
+								}}
+							>
+								Build Something Together <LucideMail className="size-3.5" />
+							</GlassDialogClose>
+						</GlassDialogFooter>
 					</>
 				)}
-			</DialogContent>
-		</Dialog>
+			</GlassDialogContent>
+		</GlassDialog>
 	);
 }

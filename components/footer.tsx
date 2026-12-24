@@ -5,7 +5,7 @@ import { PullCord } from "./pull-cord";
 import ThemeToggler from "./theme-changer";
 import { GlassButton } from "./liquid-glass";
 import { Copy } from "lucide-react";
-import { toast } from "sonner";
+import { toast } from "@/components/liquid-glass/glass-toast";
 
 const DISCORD_LINK = "https://discord.gg/4FhjbBZV3m";
 
@@ -30,9 +30,9 @@ export function Footer() {
 						size="sm"
 						onClick={copyLink}
 						aria-label="Copy Discord invite"
-						className="cursor-pointer px-2.5"
+						className="w-8 !px-0"
 					>
-						<Copy />
+						<Copy className="size-3!" />
 					</GlassButton>
 
 					<GlassButton

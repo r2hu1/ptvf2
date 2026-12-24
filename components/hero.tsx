@@ -8,7 +8,7 @@ import { GlassButton } from "./liquid-glass";
 import { useEffect, useRef, useState } from "react";
 import { HeatmapCalendar } from "./heatmap-calendar";
 import { HoverText, Underline } from "./underline";
-import { toast } from "sonner";
+import { toast } from "@/components/liquid-glass/glass-toast";
 import { ScrollArea, ScrollBar } from "./ui/scroll-area";
 
 export function Hero() {
@@ -75,6 +75,13 @@ export function Hero() {
 				<div className="flex flex-wrap items-center gap-3 py-2!">
 					<GlassButton
 						size="sm"
+						className="cursor-pointer flex items-center gap-2"
+						onClick={handleCopyEmail}
+					>
+						{copied ? "Copied" : "Copy Email"}
+					</GlassButton>
+					<GlassButton
+						size="sm"
 						material="tinted"
 						className="bg-foreground text-background"
 						asChild
@@ -82,19 +89,6 @@ export function Hero() {
 						<Link href="/resume.pdf" target="_blank" rel="noopener noreferrer">
 							View Resume <ArrowUpRight className="size-3.5" />
 						</Link>
-					</GlassButton>
-
-					<GlassButton
-						size="sm"
-						className="cursor-pointer flex items-center gap-2"
-						onClick={handleCopyEmail}
-					>
-						{copied ? "Copied" : "Copy Email"}
-						{copied ? (
-							<Check className="size-3.5" />
-						) : (
-							<Copy className="size-3.5" />
-						)}
 					</GlassButton>
 				</div>
 

@@ -4,7 +4,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { PreloaderProvider } from "@/components/preloader-context";
 import { cn } from "@/lib/utils";
-import { Toaster } from "@/components/ui/sonner";
+import { GlassToaster } from "@/components/liquid-glass/glass-toast";
 import { siteConfig } from "@/lib/constants";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -128,7 +128,7 @@ export default function RootLayout({
 				/>
 				<PreloaderProvider>
 					<TooltipProvider>{children}</TooltipProvider>
-					<Toaster position="bottom-right" />
+					<GlassToaster side="top" align="start" />
 				</PreloaderProvider>
 				<Analytics />
 			</body>
